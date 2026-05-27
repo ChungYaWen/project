@@ -1,0 +1,142 @@
+/* 網格容器 */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 統一成 3 欄，不要再搞 12 欄交錯了 */
+  gap: 20px;
+  /* max-width: 1000px;*/
+  margin: 0 auto;
+}
+
+/* 每個商品的外框 */
+.gallery a {
+  /* 🌟 終極殺招：用 !important 無視 JS 塞進來的 span 8 / span 4 */
+  grid-column: span 1 !important; 
+  
+  display: block;
+  aspect-ratio: 1 / 1; /* 🌟 強制 1:1 正方形 */
+  border: 1px solid #eee;
+  border-radius: 8px;
+  overflow: hidden; /* 超出正方形的範圍直接隱藏 */
+}
+
+/* 圖片本身 */
+.gallery a img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 🌟 填滿整個正方形，多餘的邊角會被裁掉 */
+  transition: transform 0.3s ease;
+}
+
+.gallery a:hover img {
+  transform: scale(1.05);
+}
+
+/* RWD 設定 */
+@media (max-width: 768px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .gallery { grid-template-columns: 1fr; }
+}
+
+/* 動態生成的影片網格排版 */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 電腦版 3 欄 */
+    gap: 20px;
+    padding: 0;
+    list-style: none;
+}
+
+/* 影片縮圖外框 */
+.video-thumbnail {
+    position: relative;
+    width: 100%;
+    height: 220px; /* 統一高度 */
+    background-color: #000;
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.video-thumbnail video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+    pointer-events: none; /* 點擊穿透 */
+}
+
+.video-thumbnail:hover video { opacity: 1; }
+
+.play-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    color: rgba(255, 255, 255, 0.7);
+    transition: 0.3s;
+}
+
+.video-thumbnail:hover .play-overlay {
+    color: #fff;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* 影片文字區塊 */
+.video-item .text-content {
+    border: 1px solid #eee;
+    border-top: none;
+    padding: 15px;
+    border-radius: 0 0 8px 8px;
+    
+}
+
+/* Popup 彈出視窗 */
+.modal-overlay {
+    display: none; 
+    position: fixed;
+    z-index: 99999;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    position: relative;
+    width: 90%; max-width: 900px;
+}
+
+.modal-content video {
+    width: 100%; height: auto; max-height: 85vh;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    outline: none;
+}
+
+.close-modal {
+    position: absolute; top: -40px; right: 0;
+    color: white; font-size: 35px; cursor: pointer; transition: 0.3s;
+}
+.close-modal:hover { color: #f00; }
+
+/* RWD 響應式 */
+@media (max-width: 992px) { .video-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) { .video-grid { grid-template-columns: 1fr; } }
+
+/* 🌟 解法 2：強制將頁籤寬度改為 5 等份 */
+.tabs-content .tabs li {
+    width: 20% !important; /* 100% ÷ 5 個頁籤 = 20% */
+}
+
+/* RWD: 當手機螢幕比較窄時，讓頁籤變成直排或兩排，避免字擠在一起 */
+@media (max-width: 768px) {
+    .tabs-content .tabs li {
+        width: 50% !important; /* 手機版變成一排 2 個 */
+    }
+    .tabs-content .tabs li:last-child {
+        width: 100% !important; /* 第 5 個頁籤獨立佔滿一行 */
+    }
+}
