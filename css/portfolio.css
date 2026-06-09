@@ -127,8 +127,12 @@
 @media (max-width: 768px) { .video-grid { grid-template-columns: 1fr; } }
 
 /* 🌟 解法 2：強制將頁籤寬度改為 5 等份 */
-.tabs-content .tabs li {
-    width: 20% !important; /* 100% ÷ 5 個頁籤 = 20% */
+.tabs {
+    display: flex;
+}
+.tabs li {
+    flex: 1;
+    text-align: center;
 }
 
 /* RWD: 當手機螢幕比較窄時，讓頁籤變成直排或兩排，避免字擠在一起 */
